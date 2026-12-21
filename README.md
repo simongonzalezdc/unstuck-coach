@@ -286,7 +286,7 @@ I have 25 minutes before I leave and think I can finish the whole pile.
 
 ## Proof Artifacts
 
-- `landing/index.html` gives the visual product front door: whole-person hero, coaching routes, Claude Project launch kit, Codex/AI IDE/local-model setup paths, live coaching demo bridge, folder-method map, and readable source-proof links.
+- `landing/index.html` gives the visual product front door: whole-person hero, coaching routes, the one-line installer, Claude Code / Hermes / Codex / AI IDE / local-model setup paths, live coaching demo bridge, folder-method map, and readable source-proof links.
 - `robots.txt`, `sitemap.xml`, and `llms.txt` give the public repo a crawler, answer-engine, and generative-engine discovery layer on the Kyanite domain.
 - `landing/assets/unstuck-coach-logo.png` gives the public brand mark used in the navigation and favicon.
 - `landing/assets/unstuck-admin-bridge.jpg` gives the admin-operations band a bitmap operating-map asset using the simplified PuenteWorks bridge/Mola visual language.
