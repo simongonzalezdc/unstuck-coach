@@ -181,7 +181,7 @@ Load the coach into which host? [claude-code / hermes / codex / folder, default:
 Press Enter for Claude Code, or name another host. The coach loads itself in every case; there is nothing to paste.
 
 - `claude-code` (default): copies `skills/unstuck-coach/SKILL.md`, `coach/`, and `reference/` into `~/.claude/skills/unstuck-coach/`. Claude Code loads the skill itself when you say you are stuck. Re-running replaces that one skill folder and says so.
-- `hermes`: runs `hermes plugins install https://github.com/simongonzalezdc/unstuck-coach --ref <sha> --enable` for you, pinned to the commit it fetched. `plugin.json` at the repository root is the plugin (Agent Plugins v1); its one skill is the same `skills/unstuck-coach/SKILL.md`.
+- `hermes`: runs `hermes plugins install https://github.com/simongonzalezdc/unstuck-coach --ref <sha> --enable` for you, pinned to the commit it fetched. Hermes then runs its own plugin scan and asks you to confirm the findings; the installer never passes `--force` for you. `plugin.json` at the repository root is the plugin (Agent Plugins v1); its one skill is the same `skills/unstuck-coach/SKILL.md`.
 - `codex` or `folder`: clones this repository to `~/unstuck-coach` and prints the one line to start, `codex -C ~/unstuck-coach "I need a coach to get started on this."`. Codex reads `AGENTS.md` natively, and the same folder is the install for Antigravity, Cursor, or Windsurf.
 
 Flags: `--host <name>` skips the question, `--ref <branch|tag|sha>` picks the commit (default `main`), `--dir <path>` overrides the destination, `--dry-run` prints the plan and writes nothing. A failed step exits non-zero and names the step. `--help` lists everything.

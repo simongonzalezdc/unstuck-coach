@@ -178,11 +178,17 @@ install_claude_code() {
 install_hermes() {
   if (( DRY_RUN )); then
     say "Plan: hermes plugins install $URL --ref $SHA --enable"
+    say "Plan: Hermes runs its own plugin scan first and asks you to confirm its findings; this installer never passes --force for you"
     return 0
   fi
   command -v hermes >/dev/null 2>&1 || { err "hermes is not on PATH; install Hermes first or choose another host"; return 1; }
   say "Running: hermes plugins install $URL --ref $SHA --enable"
-  hermes plugins install "$URL" --ref "$SHA" --enable
+  say "Hermes runs its own plugin scan first and asks you to confirm its findings; this installer never passes --force for you"
+  if ! hermes plugins install "$URL" --ref "$SHA" --enable; then
+    err "hermes did not finish the install; its scan findings are printed above"
+    err "Review them, then if you trust them run: hermes plugins install $URL --ref $SHA --enable --force"
+    return 1
+  fi
 }
 
 install_folder() {
