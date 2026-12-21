@@ -11,7 +11,9 @@ It is not an ADHD encyclopedia or a generic productivity prompt pack. It turns a
 - Source: https://github.com/simongonzalezdc/unstuck-coach
 
 The public repository is a project-context coach, not an npm package. To use it,
-load the coach and reference files into Claude Project or another AI workspace.
+run the one-line installer (`install.sh`, see the README) into Claude Code, Hermes,
+or a Codex / AI IDE folder, or open the folder in an AI IDE. The coach loads itself;
+nothing is pasted.
 
 ## Good Summary
 
@@ -19,7 +21,10 @@ Unstuck Coach accepts messy input, names the friction without blame, gives one c
 
 ## Key Files
 
-- `coach/PROJECT_INSTRUCTIONS.md`: paste-ready coach setup.
+- `install.sh`: one-line installer that loads the coach into Claude Code, Hermes, or a Codex / AI IDE folder.
+- `AGENTS.md`: the coach contract as the coding-agent entrypoint Codex and AI IDEs read.
+- `plugin.json` and `skills/unstuck-coach/SKILL.md`: the Hermes plugin and its skill (same contract).
+- `coach/PROJECT_INSTRUCTIONS.md`: the coach contract as one text block, plus the first-reply acceptance test.
 - `coach/identity.md`: audience, voice, promise, and boundaries.
 - `coach/rules.md`: behavior rules and routing.
 - `coach/examples.md`: calibrated example responses.

@@ -30,7 +30,7 @@
         "@type": "SoftwareApplication",
         "name": "Unstuck Coach",
         "applicationCategory": "AccessibilityApplication",
-        "operatingSystem": "Claude Project, Codex, AI IDE, local model",
+        "operatingSystem": "Claude Code, Codex, Hermes, AI IDE, local model",
         "url": "https://unstuck.kyanitelabs.tech/",
         "image": "https://unstuck.kyanitelabs.tech/assets/unstuck-coach-logo.png",
         "description": "A whole-person executive-function accessibility coach that helps people turn messy stuck points into one concrete next move, held context, a tiny check, and clean re-entry.",
@@ -174,7 +174,7 @@
       <section class="check-strip" aria-label="Unstuck fit">
         <div>
           <span class="check-label">Form</span>
-          <strong>Portable Claude Project setup</strong>
+          <strong>Portable coach, one-line install</strong>
         </div>
         <div>
           <span class="check-label">Person</span>
@@ -200,7 +200,7 @@
           <nav class="review-deck-nav" aria-label="Unstuck coaching routes">
             <a href="#demo" data-panel-link="demo" data-analytics-event="landing panel opened" data-analytics-panel="demo"><span>Try it</span><strong>Same prompt, different intervention</strong></a>
             <a href="#quality" data-panel-link="quality" data-analytics-event="landing panel opened" data-analytics-panel="quality"><span>Coach quality</span><strong>What to expect</strong></a>
-            <a href="#setup" data-panel-link="setup" data-analytics-event="landing panel opened" data-analytics-panel="setup"><span>Setup</span><strong>Copy and paste</strong></a>
+            <a href="#setup" data-panel-link="setup" data-analytics-event="landing panel opened" data-analytics-panel="setup"><span>Setup</span><strong>Install</strong></a>
             <a href="#scope" data-panel-link="scope" data-analytics-event="landing panel opened" data-analytics-panel="scope"><span>Scope</span><strong>Whole-person surface</strong></a>
             <a href="#admin-ops" data-panel-link="admin-ops" data-analytics-event="landing panel opened" data-analytics-panel="admin-ops"><span>Admin</span><strong>Calendar and inbox</strong></a>
           </nav>
@@ -338,8 +338,8 @@
             <p class="eyebrow">Quick start</p>
             <h2 id="coldrun-title">Start before you read everything.</h2>
             <p>
-              The path is deliberately small: open the live demo or paste the setup
-              instructions into Claude Project, then start with one stuck sentence.
+              The path is deliberately small: open the live demo or run the one-line
+              installer, then start with one stuck sentence.
               The coach should cross one real threshold, not ask the user to admire
               the whole system first.
             </p>
@@ -359,8 +359,8 @@
             </li>
             <li>
               <span>02</span>
-              <strong>Paste `coach/PROJECT_INSTRUCTIONS.md`.</strong>
-              <p>The coach starts from state, friction, one concrete move, held context, check, and closure.</p>
+              <strong>Run the one-line installer.</strong>
+              <p>One question with a default; it loads the coach into Claude Code, Hermes, or Codex itself. Nothing to paste.</p>
             </li>
             <li>
               <span>03</span>
@@ -481,16 +481,21 @@
         <div class="setup-layout">
           <div class="section-heading compact">
             <p class="eyebrow">Set it up</p>
-            <h2 id="setup-title">Load the coach files.</h2>
+            <h2 id="setup-title">Install the coach.</h2>
             <p>
-              Unstuck runs through the project context. Add the coach files to
-              Claude Project or another AI workspace, use the project instructions,
-              and begin with the stuck point in front of you.
+              Unstuck runs through the project context. Run the one-line installer,
+              answer its one question, and begin with the stuck point in front of you.
+              It loads the coach into Claude Code, Hermes, or Codex itself; Codex and
+              AI IDEs can also open the folder directly. Nothing to paste.
             </p>
             <div class="inline-actions">
+              <a class="action secondary" href="https://github.com/simongonzalezdc/unstuck-coach/blob/main/install.sh">
+                <span class="icon icon-path" aria-hidden="true"></span>
+                Installer
+              </a>
               <a class="action secondary" href="https://github.com/simongonzalezdc/unstuck-coach/blob/main/coach/PROJECT_INSTRUCTIONS.md">
                 <span class="icon icon-path" aria-hidden="true"></span>
-                Project instructions
+                Coach contract
               </a>
               <a class="action secondary" href="https://github.com/simongonzalezdc/unstuck-coach">
                 <span class="icon icon-source" aria-hidden="true"></span>
@@ -499,27 +504,39 @@
             </div>
           </div>
 
-          <div class="setup-board setup-flow" aria-label="Unstuck project context paths">
-            <div class="setup-path-list" aria-label="Runner paths">
+          <div class="setup-board setup-flow" aria-label="Unstuck install paths">
+            <pre><code>bash &lt;(curl -fsSL https://raw.githubusercontent.com/simongonzalezdc/unstuck-coach/main/install.sh)</code></pre>
+
+            <div class="setup-path-list" aria-label="Host paths">
               <article>
-                <span class="pane-label">Claude Project path</span>
-                <strong>Add the project files as knowledge.</strong>
-                <p>Use `coach/PROJECT_INSTRUCTIONS.md` as the project instruction, then start with whatever is stuck.</p>
+                <span class="pane-label">Claude Code path (default)</span>
+                <strong>Run the installer, press Enter.</strong>
+                <p>It copies the skill, `coach/`, and `reference/` into `~/.claude/skills/unstuck-coach/`. Claude Code loads the skill itself when you are stuck.</p>
+              </article>
+              <article>
+                <span class="pane-label">Hermes path</span>
+                <strong>Run the installer, answer "hermes".</strong>
+                <p>It runs `hermes plugins install` for you at the commit it fetched. The skill loads when you say you are stuck.</p>
               </article>
               <article>
                 <span class="pane-label">Codex path</span>
-                <strong>Open this project as the workspace.</strong>
-                <p>Ask Codex to read `coach/PROJECT_INSTRUCTIONS.md`, `coach/START_HERE.md`, `coach/identity.md`, `coach/rules.md`, `coach/examples.md`, and `reference/` before coaching.</p>
+                <strong>Open this folder as the workspace.</strong>
+                <p>`codex -C unstuck-coach "I need a coach to get started on this."` Codex reads `AGENTS.md` natively; the installer's `codex` host clones the folder and prints this line.</p>
               </article>
               <article>
                 <span class="pane-label">Antigravity / AI IDE path</span>
-                <strong>Create a project from the Unstuck files.</strong>
-                <p>Keep file access scoped to this project, then load the same coach contract.</p>
+                <strong>Create a project from the Unstuck folder.</strong>
+                <p>Keep file access scoped to it. `AGENTS.md` is the entrypoint; the installer's `folder` host does the clone.</p>
               </article>
               <article>
                 <span class="pane-label">Local model path</span>
-                <strong>Paste the operating files into context.</strong>
-                <p>Use `coach/PROJECT_INSTRUCTIONS.md`, `coach/identity.md`, `coach/rules.md`, `coach/examples.md`, `reference/coaching-protocols.md`, `reference/signal-map.md`, and `reference/safety-boundaries.md`.</p>
+                <strong>Load the folder as project context.</strong>
+                <p>Give the runner `AGENTS.md`, `coach/`, and `reference/`. A runner that cannot hold the folder cannot load the coach; use the live demo.</p>
+              </article>
+              <article>
+                <span class="pane-label">Claude.ai Projects (the web app)</span>
+                <strong>No install mechanism.</strong>
+                <p>It takes only project-knowledge uploads and a typed instructions box. That is the host's limit; typing the coach in is not this product's setup.</p>
               </article>
             </div>
 
@@ -528,7 +545,7 @@
               <strong>It should make the next move easier.</strong>
               <p>Name the friction, give one concrete move, and ask for tiny check. No article, no menu, no moralizing.</p>
               <p>`coach/PROJECT_INSTRUCTIONS.md` routes concrete stuck signals directly. The coach should not ask the traffic-light question first.</p>
-              <a href="https://github.com/simongonzalezdc/unstuck-coach/blob/main/coach/PROJECT_INSTRUCTIONS.md">Read setup instructions</a>
+              <a href="https://github.com/simongonzalezdc/unstuck-coach/blob/main/coach/PROJECT_INSTRUCTIONS.md">Read the coach contract</a>
             </article>
           </div>
         </div>

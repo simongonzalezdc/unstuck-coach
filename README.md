@@ -2,7 +2,7 @@
 
 A folder-based whole-person executive-function accessibility coach for people who need help starting, switching, remembering, regulating, capturing, recovering, and closing loops without shame.
 
-Drop this folder into a Claude Project, Codex workspace, Antigravity-style AI IDE project, or local-model context and ask the coach to help with the life loop in front of you: work, home, body, admin, inbox, calendar, communication, transition, re-entry, or shutdown.
+Install it into Claude Code, Codex, an AI IDE, or Hermes with one command, or open the live demo in a browser, and ask the coach to help with the life loop in front of you: work, home, body, admin, inbox, calendar, communication, transition, re-entry, or shutdown.
 
 The core idea: Unstuck Coach acts as portable executive-function accessibility. It externalizes state, context, next action, capture, time, transition, and closure so the person does not have to carry all of that internally.
 
@@ -48,11 +48,10 @@ It does not just answer questions about ADHD, productivity, or motivation. It co
 1. Open the canonical landing page: `https://unstuck.kyanitelabs.tech/`.
 2. Try the live GLM chat demo: `https://unstuck.kyanitelabs.tech/chat/`.
 3. The live demo is backed by GLM-4.5-Air through Z.AI's international coding-plan endpoint with reasoning enabled and a 1200-token completion budget; the exact model is whatever the demo's `/api/config` endpoint reports.
-4. Open `START_HERE.md`.
-5. Load the folder into a Claude Project or another AI workspace.
-6. Paste `PROJECT_INSTRUCTIONS.md`.
-7. Try: `I need a coach to get started on this.`
-8. Score the first response with `FIRST_REPLY_SCORECARD.md`.
+4. Open `coach/START_HERE.md`.
+5. Run the one-line installer under "How To Use" below. It asks one question with a default and loads the coach into your agent itself; there is nothing to paste.
+6. Try: `I need a coach to get started on this.`
+7. Score the first response with `FIRST_REPLY_SCORECARD.md`.
 
 The landing page gives the visual version of this path. The receipts are available when you want to inspect source files, transcripts, or evals.
 
@@ -67,6 +66,11 @@ unstuck-coach/
 ├── llms.txt
 ├── LICENSE
 ├── AGENTS.md
+├── install.sh
+├── plugin.json
+├── skills/
+│   └── unstuck-coach/
+│       └── SKILL.md
 ├── START_HERE.md
 ├── PRODUCT_THESIS.md
 ├── FIRST_RUN.md
@@ -156,6 +160,50 @@ unstuck-coach/
 
 ## How To Use
 
+### Hosted (nothing to install)
+
+The landing page at `https://unstuck.kyanitelabs.tech/` and the live GLM chat demo at `https://unstuck.kyanitelabs.tech/chat/` run in the browser.
+
+### Install (one line)
+
+Needs `bash` plus `curl` or `git`. No Python, no sudo.
+
+```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/simongonzalezdc/unstuck-coach/main/install.sh)
+```
+
+It asks one question with a default:
+
+```text
+Load the coach into which host? [claude-code / hermes / codex / folder, default: claude-code]
+```
+
+Press Enter for Claude Code, or name another host. The coach loads itself in every case; there is nothing to paste.
+
+- `claude-code` (default): copies `skills/unstuck-coach/SKILL.md`, `coach/`, and `reference/` into `~/.claude/skills/unstuck-coach/`. Claude Code loads the skill itself when you say you are stuck. Re-running replaces that one skill folder and says so.
+- `hermes`: runs `hermes plugins install https://github.com/simongonzalezdc/unstuck-coach --ref <sha> --enable` for you, pinned to the commit it fetched. `plugin.json` at the repository root is the plugin (Agent Plugins v1); its one skill is the same `skills/unstuck-coach/SKILL.md`.
+- `codex` or `folder`: clones this repository to `~/unstuck-coach` and prints the one line to start, `codex -C ~/unstuck-coach "I need a coach to get started on this."`. Codex reads `AGENTS.md` natively, and the same folder is the install for Antigravity, Cursor, or Windsurf.
+
+Flags: `--host <name>` skips the question, `--ref <branch|tag|sha>` picks the commit (default `main`), `--dir <path>` overrides the destination, `--dry-run` prints the plan and writes nothing. A failed step exits non-zero and names the step. `--help` lists everything.
+
+### Codex Or An AI IDE
+
+Open the folder as the workspace. `AGENTS.md` is the native coding-agent entrypoint, so Codex loads the coach contract from the folder before it answers coaching prompts; Antigravity, Cursor, and Windsurf read the same file.
+
+```bash
+codex -C unstuck-coach "I need a coach to get started on this."
+```
+
+The installer's `codex` / `folder` host does the clone and prints this line for you.
+
+### Local Models
+
+Use a local runner with enough context to hold the operating files: open the same folder as its workspace and give it `AGENTS.md`, `coach/`, and `reference/` as project context. A runner that cannot hold the folder cannot load the coach; use the live demo instead.
+
+### Claude.ai Projects (the web app)
+
+Claude.ai Projects (the web app) has no install mechanism: it takes only project-knowledge uploads and a typed instructions box. That is the host's limit. Typing the coach in is not this product's setup — use Claude Code, Codex, an AI IDE, Hermes, or the live demo.
+
 ## Search And AI Discovery
 
 When the repository is made public, set the repository About homepage to the Kyanite landing page:
@@ -171,49 +219,6 @@ The front-facing discovery files are:
 - `llms.txt` for answer engines, AI search, and LLM citation context.
 - `landing/index.html` for browser metadata, Open Graph/Twitter previews, canonical URL, and structured data.
 
-### Claude Project
-
-1. Create a Claude Project.
-2. Add this whole folder as project knowledge.
-3. Paste `PROJECT_INSTRUCTIONS.md` into the Claude Project instructions.
-4. Start a chat with:
-
-```text
-You are Unstuck Coach. Read identity.md, rules.md, examples.md, and reference/. Coach me through the life loop in front of me. If my first message is vague, ask one state-calibrating question. If I name a stuck signal, route it directly.
-```
-
-### Codex
-
-Open the folder as the Codex workspace. `AGENTS.md` is the native coding-agent
-entrypoint, so Codex should load the coach contract from the folder before it
-answers coaching prompts.
-
-```bash
-codex -C unstuck-coach "I need a coach to get started on this."
-```
-
-If your coding agent does not automatically read `AGENTS.md`, paste the same
-start prompt from the Claude Project path first.
-
-### Antigravity Or Another AI IDE
-
-Create a project from the Unstuck folder. Keep file access scoped to this project, then ask the workspace to read `PROJECT_INSTRUCTIONS.md`, `START_HERE.md`, `identity.md`, `rules.md`, `examples.md`, and `reference/` before coaching.
-
-Use the same first chat message from the Claude Project path.
-
-### Local Models
-
-Use a local runner with enough context to hold the operating files. If it cannot ingest the whole folder, paste `PROJECT_INSTRUCTIONS.md` first, then add:
-
-- `identity.md`
-- `rules.md`
-- `examples.md`
-- `reference/coaching-protocols.md`
-- `reference/signal-map.md`
-- `reference/safety-boundaries.md`
-
-Then start with one cold prompt from `START_HERE.md`.
-
 ## Quick Evaluation Path
 
 This is a shortcut, not the product boundary. Unstuck's scope remains whole-person executive-function accessibility across life loops; this path only makes the first reply easy to test.
@@ -228,7 +233,7 @@ Open `docs/judge-walkthrough.md` for a longer evaluation path.
 
 The quick test:
 
-1. Load the folder into a Claude Project.
+1. Install the coach into your agent with the one-line installer under "How To Use", or open the live demo.
 2. Try: `I need a coach to get started on this.`
 3. Try: `I need to pay the bill, eat something, and answer the text, but I am frozen.`
 4. Try: `My inbox and calendar are a mess and I do not know what is real.`
@@ -287,6 +292,8 @@ I have 25 minutes before I leave and think I can finish the whole pile.
 - `landing/assets/unstuck-admin-bridge.jpg` gives the admin-operations band a bitmap operating-map asset using the simplified PuenteWorks bridge/Mola visual language.
 - `landing/reel.html` gives a record-ready six-scene pitch reel page for the optional video/GIF proof layer.
 - `AGENTS.md` gives Codex, Claude Code, and AI IDEs a native coding-agent entrypoint for loading the coach contract from the folder.
+- `install.sh` is the one-line installer: one question with a default, and it loads the coach into Claude Code, Hermes, or a Codex / AI IDE folder itself.
+- `plugin.json` with `skills/unstuck-coach/SKILL.md` is the Hermes plugin (Agent Plugins v1); the skill body and `AGENTS.md` are the same coach contract.
 - `START_HERE.md` gives the 60-second route, exact start prompt, first-reply acceptance test, and fast cold prompts.
 - `PRODUCT_THESIS.md` explains why the folder is the product, why first contact is the public cold test, how whole-person EF accessibility maps to behavior, and where the coach stops.
 - `ICM_TRACE.md` maps the coaching system to staged, inspectable, editable, and auditable workflow architecture.
@@ -298,7 +305,7 @@ I have 25 minutes before I leave and think I can finish the whole pile.
 - `JUDGE_SCORECARD.md` gives an 18-point scoring rubric with evidence links.
 - `JUDGE_FAQ.md` gives the shortest answers to likely Week 5 judging objections before a judge opens every file.
 - `JUDGE_BRIEF.md` gives a one-page above-the-brief argument so the winning case is not scattered across the folder.
-- `PROJECT_INSTRUCTIONS.md` gives paste-ready Claude Project instructions and a first-reply acceptance test so a stranger can load the coach without translating the README.
+- `PROJECT_INSTRUCTIONS.md` gives the coach contract as one text block and a first-reply acceptance test, so a stranger can check the first reply without translating the README; the installer and `AGENTS.md` load it for them.
 - `PUBLICATION_CHECKLIST.md` gives the final publication gate without exposing local review notes.
 - `WALKTHROUGH.md` provides the longer recording/read-through script and shot list.
 - `PITCH_REEL.md` compresses the presentation layer into a verified 75-second judge reel.
@@ -328,11 +335,11 @@ I have 25 minutes before I leave and think I can finish the whole pile.
 - `scripts/verify-icm-trace.mjs` checks that the ICM trace stays public, evidence-backed, and tied to the proof layer.
 - `scripts/verify-first-run.mjs` checks that the first-run receipt keeps the cold prompt, expected first reply, proof loop, and fail patterns intact.
 - `scripts/verify-first-reply-scorecard.mjs` checks that the first-reply scorecard keeps its pass/fail criteria, fail patterns, and evidence links.
-- `scripts/verify-start-here.mjs` checks that the fastest judge path stays paste-ready.
-- `scripts/verify-landing-copy.mjs` checks that the landing launch-kit prompts, including the inbox/calendar recovery prompt, stay copy-ready.
+- `scripts/verify-start-here.mjs` checks that the fastest judge path stays start-ready.
+- `scripts/verify-landing-copy.mjs` checks that the landing launch-kit prompts, including the inbox/calendar recovery prompt, stay ready to send.
 - `scripts/verify-transcript-pack.mjs` checks that the cold-test transcript pack stays complete.
 - `scripts/verify-first-reply-acceptance.mjs` checks that cold-test first replies name friction, give one move, ask for proof, and avoid generic advice patterns.
-- `scripts/verify-whole-person-tour.mjs` checks that the whole-person tour keeps six surfaces, pasteable prompts, proof checks, and immediate-fail signals.
+- `scripts/verify-whole-person-tour.mjs` checks that the whole-person tour keeps six surfaces, starter prompts, proof checks, and immediate-fail signals.
 - `scripts/verify-mode-router.mjs` checks that the coach keeps five stance modes and rejects coding-only execution framing.
 - `scripts/verify-console-behavior.mjs` checks the proof-layer protocol classifications.
 - `scripts/verify-eval-coverage.mjs` checks red-face coverage and the research-to-behavior map.

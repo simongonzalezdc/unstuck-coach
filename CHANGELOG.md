@@ -4,6 +4,8 @@ All notable user-visible changes to Unstuck Coach are tracked here.
 
 ## Unreleased
 
+- Added a one-line installer, `install.sh`, that asks one question with a default and loads the coach into Claude Code, Hermes, or a Codex / AI IDE folder itself. The README, landing page, `llms.txt`, `coach/START_HERE.md`, and `coach/PROJECT_INSTRUCTIONS.md` no longer ask anyone to paste the coach into a host; Claude.ai Projects is named as having no install mechanism.
+- Added the Hermes plugin (`plugin.json` plus `skills/unstuck-coach/SKILL.md`, Agent Plugins v1) and `tests/test_install_script.py`.
 - Added this changelog so release and project-history updates have a stable home.
 
 ## 2026-05-23

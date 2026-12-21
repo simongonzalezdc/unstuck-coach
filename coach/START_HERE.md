@@ -6,12 +6,12 @@ lives in the project files; this file is only the human setup path.
 ## Fast Path
 
 1. Open the live demo: `https://unstuck.kyanitelabs.tech/chat/`.
-2. Or add these project files to Claude Project and use `coach/PROJECT_INSTRUCTIONS.md` as the project instruction.
+2. Or run the one-line installer from `README.md` ("How To Use"); it asks one question and loads the coach into Claude Code, Hermes, or a Codex / AI IDE folder for you.
 3. Start with the stuck point in front of you. Messy input is expected.
 
 ## If You Are Using Codex Or An AI IDE
 
-Ask the tool to read:
+Codex and AI IDEs read `AGENTS.md` from the folder: open the folder as the workspace (the installer's `codex` / `folder` host clones it and prints the Codex line). An IDE that ignores `AGENTS.md` can be pointed at the same files:
 
 - `coach/PROJECT_INSTRUCTIONS.md`
 - `coach/identity.md`
