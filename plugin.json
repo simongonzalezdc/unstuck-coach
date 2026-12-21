@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "unstuck-coach",
+  "version": "1.0.0",
+  "description": "A whole-person executive-function accessibility coach: one humane next move when the user is stuck, frozen, overloaded, or avoiding, across work, home, body state, admin, inbox, calendar, and messages.",
+  "author": {
+    "name": "Kyanite Labs",
+    "url": "https://github.com/simongonzalezdc/unstuck-coach"
+  },
+  "homepage": "https://unstuck.kyanitelabs.tech/",
+  "repository": "https://github.com/simongonzalezdc/unstuck-coach",
+  "license": "MIT",
+  "keywords": [
+    "coach",
+    "executive-function",
+    "adhd",
+    "accessibility",
+    "next-move"
+  ]
+}
